@@ -71,3 +71,15 @@ def test_kivi_batch_and_head_dim_64(device):
 @pytest.mark.parametrize("bits", [2, 4])
 def test_kivi_long_context(device, bits):
     check(*build(device, 16384, bits=bits, Hq=32, Hkv=32))
+
+
+def test_kivi_rejects_group_larger_than_tile(device):
+    """The kernel expands scales in registers, so a group must fit in one 64-token tile."""
+    from kivi import KIVICache, decode_kivi
+
+    cache = KIVICache(1, 2, 128, 512, 2, group=128, residual=0, device=device)
+    x = torch.randn(1, 2, 256, 128, device=device, dtype=torch.float16)
+    cache.append(x, x)
+    q = torch.randn(1, 2, 1, 128, device=device, dtype=torch.float16)
+    with pytest.raises(ValueError, match="group"):
+        decode_kivi(q, cache)

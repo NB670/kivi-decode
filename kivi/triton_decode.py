@@ -35,9 +35,10 @@ def _configs():
     return [triton.Config({}, num_stages=s, num_warps=w) for s in (1, 2, 3) for w in (4, 8)]
 
 
-# One tuning per (head dim, query block, bits, tokens per split); the kernels only write their outputs, so reruns are safe.
-_autotune = triton.autotune(configs=_configs(), key=["D", "QB", "chunk"])
-_autotune_kivi = triton.autotune(configs=_configs(), key=["D", "QB", "BITS", "chunk"])
+# One tuning per (head dim, query block, bits, split size, length): a config tuned on a short,
+# L2-resident cache was 30% slower at 16K. Batch is not in the key; the kernels only write their outputs, so reruns are safe.
+_autotune = triton.autotune(configs=_configs(), key=["D", "QB", "chunk", "length"])
+_autotune_kivi = triton.autotune(configs=_configs(), key=["D", "QB", "BITS", "chunk", "q_len"])
 
 
 def _num_splits(length: int, num_splits: int | None) -> int:
@@ -203,31 +204,45 @@ def _kivi_partial_kernel(Q, Kp, Ks, Kz, Vp, Vs, Vz, Kr, Vr, M, Lsum, Acc,
     acc = tl.zeros([QB, D], tl.float32)
 
     if split < S - 1:
-        W: tl.constexpr = D * BITS // 8
+        # Every tensor is loaded in its stored shape (contiguous, vectorisable) and
+        # expanded in registers. Gathering per element instead made the loop
+        # load-instruction bound: 2-bit ran no faster than 4-bit.
+        W: tl.constexpr = D * BITS // 8      # packed bytes per token
+        P: tl.constexpr = 8 // BITS          # planes: element d = p * W + c sits in byte c at bit p * BITS
+        NG: tl.constexpr = BLOCK // G        # K scale rows per tile
+        DG: tl.constexpr = D // G            # V scales per token
         MASK: tl.constexpr = (1 << BITS) - 1
-        byte_col = d % W                 # planar layout: element d is in byte d % W ...
-        shift = (d // W) * BITS          # ... at bit offset (d // W) * bits
+        c = tl.arange(0, W)
+        shifts = tl.arange(0, P) * BITS
         kp_base = bh * cap * W
         ks_base = bh * (cap // G) * D
-        vs_base = bh * cap * (D // G)
+        vs_base = bh * cap * DG
         start = split * chunk
-        end = tl.minimum(start + chunk, q_len)
+        end = tl.minimum(start + chunk, q_len)  # start, chunk and q_len are multiples of G
         for n0 in range(start, end, BLOCK):
             offs = n0 + tl.arange(0, BLOCK)
             valid = offs < end
             vm = valid[:, None]
             # K: per-channel scale, one row of scales per group of G tokens
-            kb = tl.load(Kp + kp_base + offs[:, None] * W + byte_col[None, :], mask=vm, other=0).to(tl.int32)
-            kq = ((kb >> shift[None, :]) & MASK).to(tl.float32)
-            ks_ptr = ks_base + (offs // G)[:, None] * D + d[None, :]
-            k = (kq * tl.load(Ks + ks_ptr, mask=vm, other=0.0).to(tl.float32)
-                 + tl.load(Kz + ks_ptr, mask=vm, other=0.0).to(tl.float32)).to(tl.float16)
+            kb = tl.load(Kp + kp_base + offs[:, None] * W + c[None, :], mask=vm, other=0).to(tl.int32)
+            kq = tl.reshape((kb[:, None, :] >> shifts[None, :, None]) & MASK, (BLOCK, D)).to(tl.float32)
+            grp = n0 // G + tl.arange(0, NG)
+            g_ok = (grp * G < end)[:, None]
+            ks_ptr = ks_base + grp[:, None] * D + d[None, :]
+            ks = tl.load(Ks + ks_ptr, mask=g_ok, other=0.0).to(tl.float32)
+            kz = tl.load(Kz + ks_ptr, mask=g_ok, other=0.0).to(tl.float32)
+            ks = tl.reshape(tl.broadcast_to(ks[:, None, :], (NG, G, D)), (BLOCK, D))
+            kz = tl.reshape(tl.broadcast_to(kz[:, None, :], (NG, G, D)), (BLOCK, D))
+            k = (kq * ks + kz).to(tl.float16)
             # V: per-token scale, one scale per group of G channels
-            vb = tl.load(Vp + kp_base + offs[:, None] * W + byte_col[None, :], mask=vm, other=0).to(tl.int32)
-            vq = ((vb >> shift[None, :]) & MASK).to(tl.float32)
-            vs_ptr = vs_base + offs[:, None] * (D // G) + (d // G)[None, :]
-            v = (vq * tl.load(Vs + vs_ptr, mask=vm, other=0.0).to(tl.float32)
-                 + tl.load(Vz + vs_ptr, mask=vm, other=0.0).to(tl.float32)).to(tl.float16)
+            vb = tl.load(Vp + kp_base + offs[:, None] * W + c[None, :], mask=vm, other=0).to(tl.int32)
+            vq = tl.reshape((vb[:, None, :] >> shifts[None, :, None]) & MASK, (BLOCK, D)).to(tl.float32)
+            vs_ptr = vs_base + offs[:, None] * DG + tl.arange(0, DG)[None, :]
+            vs = tl.load(Vs + vs_ptr, mask=vm, other=0.0).to(tl.float32)
+            vz = tl.load(Vz + vs_ptr, mask=vm, other=0.0).to(tl.float32)
+            vs = tl.reshape(tl.broadcast_to(vs[:, :, None], (BLOCK, DG, G)), (BLOCK, D))
+            vz = tl.reshape(tl.broadcast_to(vz[:, :, None], (BLOCK, DG, G)), (BLOCK, D))
+            v = (vq * vs + vz).to(tl.float16)
             m, l, acc = _attend_tile(q, k, v, valid, m, l, acc, sm_scale)
     else:
         r_base = bh * res_cap * D
@@ -252,6 +267,8 @@ def decode_kivi(q: torch.Tensor, cache, num_splits: int | None = None) -> torch.
     B, Hq = _check_shapes(q, Hkv, D)
     if cache.length == 0:
         raise ValueError("cache is empty")
+    if BLOCK_N % cache.group or D % cache.group:
+        raise ValueError(f"group {cache.group} must divide the {BLOCK_N}-token tile and head dim {D}")
     q = q.contiguous()
     S_q = _num_splits(cache.q_len, num_splits)
     chunk = _chunk(cache.q_len, S_q, BLOCK_N)
