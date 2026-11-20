@@ -160,3 +160,87 @@ def decode_fp16(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, num_splits: i
         D=D, QB=_query_block(groups), BLOCK=BLOCK_N,
     )
     return _reduce_partials(m, l, acc)
+
+
+@triton.jit
+def _kivi_partial_kernel(Q, Kp, Ks, Kz, Vp, Vs, Vz, Kr, Vr, M, Lsum, Acc,
+                         q_len, res_len, cap, res_cap, chunk, Hq, Hkv, GROUPS, S, sm_scale,
+                         D: tl.constexpr, QB: tl.constexpr, BLOCK: tl.constexpr,
+                         BITS: tl.constexpr, G: tl.constexpr):
+    """Splits 0..S-2 read the packed region; split S-1 reads the fp16 residual window."""
+    pid = tl.program_id(0)
+    split = tl.program_id(1)
+    b = pid // Hkv
+    hkv = pid % Hkv
+    bh = (b * Hkv + hkv).to(tl.int64)
+
+    q = _load_q(Q, b, hkv, Hq, GROUPS, QB, D)
+    d = tl.arange(0, D)
+    m = tl.full([QB], float("-inf"), tl.float32)
+    l = tl.zeros([QB], tl.float32)
+    acc = tl.zeros([QB, D], tl.float32)
+
+    if split < S - 1:
+        W: tl.constexpr = D * BITS // 8
+        MASK: tl.constexpr = (1 << BITS) - 1
+        byte_col = d % W                 # planar layout: element d is in byte d % W ...
+        shift = (d // W) * BITS          # ... at bit offset (d // W) * bits
+        kp_base = bh * cap * W
+        ks_base = bh * (cap // G) * D
+        vs_base = bh * cap * (D // G)
+        start = split * chunk
+        end = tl.minimum(start + chunk, q_len)
+        for n0 in range(start, end, BLOCK):
+            offs = n0 + tl.arange(0, BLOCK)
+            valid = offs < end
+            vm = valid[:, None]
+            # K: per-channel scale, one row of scales per group of G tokens
+            kb = tl.load(Kp + kp_base + offs[:, None] * W + byte_col[None, :], mask=vm, other=0).to(tl.int32)
+            kq = ((kb >> shift[None, :]) & MASK).to(tl.float32)
+            ks_ptr = ks_base + (offs // G)[:, None] * D + d[None, :]
+            k = (kq * tl.load(Ks + ks_ptr, mask=vm, other=0.0).to(tl.float32)
+                 + tl.load(Kz + ks_ptr, mask=vm, other=0.0).to(tl.float32)).to(tl.float16)
+            # V: per-token scale, one scale per group of G channels
+            vb = tl.load(Vp + kp_base + offs[:, None] * W + byte_col[None, :], mask=vm, other=0).to(tl.int32)
+            vq = ((vb >> shift[None, :]) & MASK).to(tl.float32)
+            vs_ptr = vs_base + offs[:, None] * (D // G) + (d // G)[None, :]
+            v = (vq * tl.load(Vs + vs_ptr, mask=vm, other=0.0).to(tl.float32)
+                 + tl.load(Vz + vs_ptr, mask=vm, other=0.0).to(tl.float32)).to(tl.float16)
+            m, l, acc = _attend_tile(q, k, v, valid, m, l, acc, sm_scale)
+    else:
+        r_base = bh * res_cap * D
+        for n0 in range(0, res_len, BLOCK):
+            offs = n0 + tl.arange(0, BLOCK)
+            valid = offs < res_len
+            ptr = r_base + offs[:, None] * D + d[None, :]
+            k = tl.load(Kr + ptr, mask=valid[:, None], other=0.0)
+            v = tl.load(Vr + ptr, mask=valid[:, None], other=0.0)
+            m, l, acc = _attend_tile(q, k, v, valid, m, l, acc, sm_scale)
+
+    _store_partial(M, Lsum, Acc, m, l, acc, b, hkv, split, Hq, S, GROUPS, QB, D)
+
+
+def decode_kivi(q: torch.Tensor, cache, num_splits: int | None = None) -> torch.Tensor:
+    """Attention of one query token over a KIVICache, dequantizing in registers.
+
+    q: (B, Hq, 1, D) fp16 with Hq % cache.heads == 0. Returns (B, Hq, 1, D) fp16.
+    ``num_splits`` covers the quantized region; the residual window is one extra split.
+    """
+    Hkv, D = cache.heads, cache.head_dim
+    B, Hq = _check_shapes(q, Hkv, D)
+    if cache.length == 0:
+        raise ValueError("cache is empty")
+    q = q.contiguous()
+    S_q = _num_splits(cache.q_len, num_splits)
+    chunk = _chunk(cache.q_len, S_q, BLOCK_N)
+    S = S_q + 1
+    groups = Hq // Hkv
+    m, l, acc = _alloc_partials(B, Hq, S, D, q.device)
+    _kivi_partial_kernel[(B * Hkv, S)](
+        q, cache.k_packed, cache.k_scale, cache.k_zero, cache.v_packed, cache.v_scale, cache.v_zero,
+        cache.k_res, cache.v_res, m, l, acc,
+        cache.q_len, cache.res_len, cache.k_packed.shape[2], cache.k_res.shape[2], chunk,
+        Hq, Hkv, groups, S, 1.0 / math.sqrt(D),
+        D=D, QB=_query_block(groups), BLOCK=BLOCK_N, BITS=cache.bits, G=cache.group,
+    )
+    return _reduce_partials(m, l, acc)
