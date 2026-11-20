@@ -32,7 +32,7 @@ def _configs():
     """
     if os.environ.get("TRITON_INTERPRET") == "1":
         return [triton.Config({}, num_stages=1, num_warps=4)]
-    return [triton.Config({}, num_stages=s, num_warps=w) for s in (1, 2, 3) for w in (4, 8)]
+    return [triton.Config({}, num_stages=s, num_warps=w) for s in (1, 2, 3) for w in (2, 4, 8)]
 
 
 # One tuning per (head dim, query block, bits, split size, length): a config tuned on a short,
@@ -54,15 +54,27 @@ def _chunk(length: int, splits: int, multiple: int) -> int:
 
 
 @triton.jit
-def _attend_tile(q, k, v, valid, m, l, acc, sm_scale):
-    """One online-softmax step. q (QB, D) fp16, k/v (BLOCK_N, D) fp16, valid (BLOCK_N,)."""
-    qk = tl.dot(q, tl.trans(k)) * sm_scale
+def _attend_tile(q, k, v, valid, m, l, acc, sm_scale, QB: tl.constexpr):
+    """One online-softmax step. q (QB, D) fp16, k/v (BLOCK_N, D) fp16, valid (BLOCK_N,).
+
+    With one query row (MHA) the products are a broadcast multiply and a reduction.
+    tl.dot would need the row padded to 16, wasting 15/16 of the work, and on
+    Turing (sm75) Triton lowers tl.dot to FMAs, not tensor cores, so that waste is
+    the whole cost: 4.4x slower on an RTX 6000.
+    """
+    if QB == 1:
+        qk = tl.sum(q.to(tl.float32)[:, None, :] * k.to(tl.float32)[None, :, :], 2) * sm_scale
+    else:
+        qk = tl.dot(q, tl.trans(k)) * sm_scale
     qk = tl.where(valid[None, :], qk, float("-inf"))
     m_new = tl.maximum(m, tl.max(qk, 1))
     alpha = tl.exp(m - m_new)
     p = tl.exp(qk - m_new[:, None])
     l = l * alpha + tl.sum(p, 1)
-    acc = acc * alpha[:, None] + tl.dot(p.to(tl.float16), v)
+    if QB == 1:
+        acc = acc * alpha[:, None] + tl.sum(p[:, :, None] * v.to(tl.float32)[None, :, :], 1)
+    else:
+        acc = acc * alpha[:, None] + tl.dot(p.to(tl.float16), v)
     return m_new, l, acc
 
 
@@ -113,7 +125,7 @@ def _fp16_partial_kernel(Q, K, V, M, Lsum, Acc,
         ptr = kv_base + offs[:, None] * D + d[None, :]
         k = tl.load(K + ptr, mask=valid[:, None], other=0.0)
         v = tl.load(V + ptr, mask=valid[:, None], other=0.0)
-        m, l, acc = _attend_tile(q, k, v, valid, m, l, acc, sm_scale)
+        m, l, acc = _attend_tile(q, k, v, valid, m, l, acc, sm_scale, QB)
 
     _store_partial(M, Lsum, Acc, m, l, acc, b, hkv, split, Hq, S, GROUPS, QB, D)
 
@@ -149,7 +161,9 @@ def _reduce_partials(m: torch.Tensor, l: torch.Tensor, acc: torch.Tensor) -> tor
 
 
 def _query_block(groups: int) -> int:
-    # tl.dot needs at least 16 rows, so small GQA groups (and MHA, groups=1) are padded.
+    # MHA uses the dot-free single-row path. GQA groups go through tl.dot, which needs at least 16 rows.
+    if groups == 1:
+        return 1
     return max(16, triton.next_power_of_2(groups))
 
 
@@ -243,7 +257,7 @@ def _kivi_partial_kernel(Q, Kp, Ks, Kz, Vp, Vs, Vz, Kr, Vr, M, Lsum, Acc,
             vs = tl.reshape(tl.broadcast_to(vs[:, :, None], (BLOCK, DG, G)), (BLOCK, D))
             vz = tl.reshape(tl.broadcast_to(vz[:, :, None], (BLOCK, DG, G)), (BLOCK, D))
             v = (vq * vs + vz).to(tl.float16)
-            m, l, acc = _attend_tile(q, k, v, valid, m, l, acc, sm_scale)
+            m, l, acc = _attend_tile(q, k, v, valid, m, l, acc, sm_scale, QB)
     else:
         r_base = bh * res_cap * D
         for n0 in range(0, res_len, BLOCK):
@@ -252,7 +266,7 @@ def _kivi_partial_kernel(Q, Kp, Ks, Kz, Vp, Vs, Vz, Kr, Vr, M, Lsum, Acc,
             ptr = r_base + offs[:, None] * D + d[None, :]
             k = tl.load(Kr + ptr, mask=valid[:, None], other=0.0)
             v = tl.load(Vr + ptr, mask=valid[:, None], other=0.0)
-            m, l, acc = _attend_tile(q, k, v, valid, m, l, acc, sm_scale)
+            m, l, acc = _attend_tile(q, k, v, valid, m, l, acc, sm_scale, QB)
 
     _store_partial(M, Lsum, Acc, m, l, acc, b, hkv, split, Hq, S, GROUPS, QB, D)
 
