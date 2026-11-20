@@ -58,3 +58,15 @@ def test_batch(device):
 
 def test_head_dim_64(device):
     check(*make(1, 4, 4, 100, 64, device))
+
+
+@pytest.mark.parametrize("capability,groups,expected", [
+    ((7, 5), 1, 1),    # Turing: Triton's tl.dot is FMA-only, so MHA takes the single-row path
+    ((8, 0), 1, 16),   # Ampere and newer: tensor-core tl.dot beats the row path for MHA
+    ((8, 9), 1, 16),
+    ((7, 5), 4, 16),   # GQA always goes through tl.dot
+    ((8, 0), 32, 32),
+])
+def test_query_block_depends_on_tensor_core_dot(capability, groups, expected):
+    from kivi.triton_decode import _query_block
+    assert _query_block(groups, capability) == expected

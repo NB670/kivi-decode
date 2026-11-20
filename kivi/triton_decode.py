@@ -160,11 +160,22 @@ def _reduce_partials(m: torch.Tensor, l: torch.Tensor, acc: torch.Tensor) -> tor
     return out
 
 
-def _query_block(groups: int) -> int:
-    # MHA uses the dot-free single-row path. GQA groups go through tl.dot, which needs at least 16 rows.
-    if groups == 1:
+def _query_block(groups: int, capability: tuple[int, int]) -> int:
+    """Query rows per program. tl.dot needs at least 16 rows, so MHA pads 1 row to 16.
+
+    On sm80+ that padded tensor-core dot is still the fastest MHA path (the single-row
+    path measured 10-17% slower for KIVI on L40S). On sm75, Triton lowers tl.dot to
+    FMAs, the padding costs 16x the work, and the dot-free single-row path is ~3x faster.
+    """
+    if groups == 1 and capability < (8, 0):
         return 1
     return max(16, triton.next_power_of_2(groups))
+
+
+def _device_query_block(groups: int, device: torch.device) -> int:
+    if device.type != "cuda":  # Triton interpreter on CPU: exercise the single-row path
+        return _query_block(groups, (7, 5))
+    return _query_block(groups, torch.cuda.get_device_capability(device))
 
 
 def _check_shapes(q, Hkv, D):
@@ -193,7 +204,7 @@ def decode_fp16(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, num_splits: i
     m, l, acc = _alloc_partials(B, Hq, S, D, q.device)
     _fp16_partial_kernel[(B * Hkv, S)](
         q, k, v, m, l, acc, length, chunk, Hq, Hkv, groups, S, 1.0 / math.sqrt(D),
-        D=D, QB=_query_block(groups), BLOCK=BLOCK_N,
+        D=D, QB=_device_query_block(groups, q.device), BLOCK=BLOCK_N,
     )
     return _reduce_partials(m, l, acc)
 
@@ -294,6 +305,6 @@ def decode_kivi(q: torch.Tensor, cache, num_splits: int | None = None) -> torch.
         cache.k_res, cache.v_res, m, l, acc,
         cache.q_len, cache.res_len, cache.k_packed.shape[2], cache.k_res.shape[2], chunk,
         Hq, Hkv, groups, S, 1.0 / math.sqrt(D),
-        D=D, QB=_query_block(groups), BLOCK=BLOCK_N, BITS=cache.bits, G=cache.group,
+        D=D, QB=_device_query_block(groups, q.device), BLOCK=BLOCK_N, BITS=cache.bits, G=cache.group,
     )
     return _reduce_partials(m, l, acc)
