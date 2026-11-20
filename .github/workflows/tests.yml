@@ -1,0 +1,18 @@
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  cpu:
+    # No GPU on GitHub runners: Triton kernels run through its CPU interpreter (TRITON_INTERPRET=1, set in conftest).
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install triton pytest numpy "transformers==5.23.0"
+      - run: TRITON_INTERPRET=1 pytest -v
