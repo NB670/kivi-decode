@@ -1,0 +1,32 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 03:37:34
+Job ID:    7186666
+User ID:   user
+Account:   coc
+Job name:  env-l40s
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+libcuda.so
+libcuda.so.1
+libcudadebugger.so.1
+torch 2.9.0a0+145a3a7bda.nv25.10 triton 3.4.0
+device NVIDIA L40S (8, 9)
+TRITON_OK max_err=2.86e-06
+transformers 5.23.0
+datasets 5.2.0
+matplotlib 3.10.7
+pytest 8.1.1
+numpy 2.1.0
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 03:38:14
+Job ID:        7186666
+User ID:       user
+Account:       coc
+Job name:      env-l40s
+Resources:     cpu=4,gres/gpu:l40s=1,mem=16G,node=1
+Rsrc Used:     cput=00:02:44,vmem=0,walltime=00:00:41,mem=2370512K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-25-0
+---------------------------------------

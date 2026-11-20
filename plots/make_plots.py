@@ -56,6 +56,19 @@ def style(ax, title):
     ax.set_xlabel("context length (tokens)", color=INK2, fontsize=9)
 
 
+def label_ends(ax, ends, gap=11):
+    """Direct labels at each line's last point, nudged apart vertically so none overlap."""
+    fig = ax.figure
+    fig.canvas.draw()
+    pts = sorted((ax.transData.transform((x, y))[1], x, y, text) for x, y, text in ends)
+    placed = []
+    for ypx, x, y, text in pts:
+        target = max(ypx, placed[-1] + gap) if placed else ypx
+        placed.append(target)
+        ax.annotate(text, (x, y), xytext=(4, (target - ypx) * 72 / fig.dpi), textcoords="offset points",
+                    fontsize=8, color=INK2, va="center")
+
+
 def panels(rows, field, ylabel, fname, logy, suptitle):
     gpus = [g for g in GPU_ORDER if any(r["gpu"] == g[0] for r in rows)]
     if not gpus:
@@ -63,16 +76,20 @@ def panels(rows, field, ylabel, fname, logy, suptitle):
     fig, axes = plt.subplots(1, len(gpus), figsize=(4.6 * len(gpus), 3.8), squeeze=False, facecolor=SURFACE)
     for ax, (slug, name) in zip(axes[0], gpus):
         style(ax, name)
+        ends = []
         for variant, label, color in VARIANTS:
             x, y = series(rows, slug, variant, field)
             if not x:
                 continue
             ax.plot(x, y, color=color, linewidth=2, marker="o", markersize=4, label=label)
-            ax.annotate(label.split(" ")[-1] if variant.startswith("kivi") else label.split(" ")[0],
-                        (x[-1], y[-1]), xytext=(4, 0), textcoords="offset points",
-                        fontsize=8, color=INK2, va="center")
+            ends.append((x[-1], y[-1], label.split(" ")[-1] if variant.startswith("kivi") else label.split(" ")[0]))
         if logy:
             ax.set_yscale("log")
+        if field == "pct_peak":  # above 100%: the cache fits in L2, so DRAM is not the limit
+            ax.axhline(100, color=INK2, linewidth=1, linestyle=":")
+            ax.annotate("100% of DRAM rating", (0.72, 100), xycoords=("axes fraction", "data"), xytext=(0, 4),
+                        textcoords="offset points", fontsize=7, color=INK2, ha="center")
+        label_ends(ax, ends)
         ax.set_ylabel(ylabel, color=INK2, fontsize=9)
     handles, labels = axes[0][0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=len(labels), frameon=False, fontsize=9,

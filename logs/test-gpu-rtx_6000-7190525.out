@@ -1,0 +1,103 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 04:33:03
+Job ID:    7190525
+User ID:   user
+Account:   coc
+Job name:  test-gpu-rtx_6000
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.1.1, pluggy-1.6.0 -- /usr/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default' -> database=DirectoryBasedExampleDatabase(PosixPath('/scratch/user/attention_exp/.hypothesis/examples'))
+rootdir: /scratch/user/attention_exp
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.11.0, hypothesis-6.130.8, flakefinder-1.1.0, rerunfailures-16.1, shard-0.1.2, xdist-3.8.0, xdoctest-1.0.2
+collecting ... collected 51 items
+Running 51 items in this shard: tests/test_bytes_model.py::test_fp16_matches_part1, tests/test_bytes_model.py::test_kivi_adds_q_and_output, tests/test_cache.py::test_token_order_preserved, tests/test_cache.py::test_prefill_then_decode, tests/test_cache.py::test_residual_zero, tests/test_cache.py::test_short_cache_all_residual, tests/test_cache.py::test_nbytes_2bit, tests/test_cache.py::test_nbytes_counts_residual, tests/test_cache.py::test_overflow_raises, tests/test_decode_fp16.py::test_mha_matches_sdpa[1], tests/test_decode_fp16.py::test_mha_matches_sdpa[127], tests/test_decode_fp16.py::test_mha_matches_sdpa[512], tests/test_decode_fp16.py::test_mha_long_context_matches_sdpa, tests/test_decode_fp16.py::test_gqa_matches_sdpa, tests/test_decode_fp16.py::test_more_splits_than_tiles, tests/test_decode_fp16.py::test_large_logits, tests/test_decode_fp16.py::test_batch, tests/test_decode_fp16.py::test_head_dim_64, tests/test_decode_kivi.py::test_kivi_matches_reference[200-2], tests/test_decode_kivi.py::test_kivi_matches_reference[200-4], tests/test_decode_kivi.py::test_kivi_matches_reference[1000-2], tests/test_decode_kivi.py::test_kivi_matches_reference[1000-4], tests/test_decode_kivi.py::test_kivi_gqa, tests/test_decode_kivi.py::test_kivi_all_residual, tests/test_decode_kivi.py::test_kivi_residual_zero, tests/test_decode_kivi.py::test_kivi_more_splits_than_tiles, tests/test_decode_kivi.py::test_kivi_large_logits, tests/test_decode_kivi.py::test_kivi_batch_and_head_dim_64, tests/test_decode_kivi.py::test_kivi_long_context[2], tests/test_decode_kivi.py::test_kivi_long_context[4], tests/test_decode_kivi.py::test_kivi_rejects_group_larger_than_tile, tests/test_kivi_attention.py::test_fake_quant_matches_cache[2-128-1000], tests/test_kivi_attention.py::test_fake_quant_matches_cache[4-128-129], tests/test_kivi_attention.py::test_fake_quant_matches_cache[2-0-70], tests/test_kivi_attention.py::test_fake_quant_matches_cache[4-128-50], tests/test_kivi_attention.py::test_bits16_is_identity, tests/test_kivi_attention.py::test_tiny_model_bits16_matches_sdpa, tests/test_kivi_attention.py::test_tiny_model_kivi_changes_decode_only, tests/test_quant.py::test_pack_roundtrip[2], tests/test_quant.py::test_pack_roundtrip[4], tests/test_quant.py::test_pack_layout, tests/test_quant.py::test_k_roundtrip_error_bound[2], tests/test_quant.py::test_k_roundtrip_error_bound[4], tests/test_quant.py::test_v_roundtrip_error_bound[2], tests/test_quant.py::test_v_roundtrip_error_bound[4], tests/test_quant.py::test_constant_group_no_nan[0.0], tests/test_quant.py::test_constant_group_no_nan[3.0], tests/test_quant.py::test_k_is_per_channel, tests/test_quant.py::test_rejects_ragged_k_groups, tests/test_timing.py::test_graph_timing_removes_launch_overhead, tests/test_timing.py::test_graph_timing_matches_eager_when_gpu_bound
+
+tests/test_bytes_model.py::test_fp16_matches_part1 PASSED                [  1%]
+tests/test_bytes_model.py::test_kivi_adds_q_and_output PASSED            [  3%]
+tests/test_cache.py::test_token_order_preserved PASSED                   [  5%]
+tests/test_cache.py::test_prefill_then_decode PASSED                     [  7%]
+tests/test_cache.py::test_residual_zero PASSED                           [  9%]
+tests/test_cache.py::test_short_cache_all_residual PASSED                [ 11%]
+tests/test_cache.py::test_nbytes_2bit PASSED                             [ 13%]
+tests/test_cache.py::test_nbytes_counts_residual PASSED                  [ 15%]
+tests/test_cache.py::test_overflow_raises PASSED                         [ 17%]
+tests/test_decode_fp16.py::test_mha_matches_sdpa[1] PASSED               [ 19%]
+tests/test_decode_fp16.py::test_mha_matches_sdpa[127] PASSED             [ 21%]
+tests/test_decode_fp16.py::test_mha_matches_sdpa[512] PASSED             [ 23%]
+tests/test_decode_fp16.py::test_mha_long_context_matches_sdpa PASSED     [ 25%]
+tests/test_decode_fp16.py::test_gqa_matches_sdpa PASSED                  [ 27%]
+tests/test_decode_fp16.py::test_more_splits_than_tiles PASSED            [ 29%]
+tests/test_decode_fp16.py::test_large_logits PASSED                      [ 31%]
+tests/test_decode_fp16.py::test_batch PASSED                             [ 33%]
+tests/test_decode_fp16.py::test_head_dim_64 PASSED                       [ 35%]
+tests/test_decode_kivi.py::test_kivi_matches_reference[200-2] PASSED     [ 37%]
+tests/test_decode_kivi.py::test_kivi_matches_reference[200-4] PASSED     [ 39%]
+tests/test_decode_kivi.py::test_kivi_matches_reference[1000-2] PASSED    [ 41%]
+tests/test_decode_kivi.py::test_kivi_matches_reference[1000-4] PASSED    [ 43%]
+tests/test_decode_kivi.py::test_kivi_gqa PASSED                          [ 45%]
+tests/test_decode_kivi.py::test_kivi_all_residual PASSED                 [ 47%]
+tests/test_decode_kivi.py::test_kivi_residual_zero PASSED                [ 49%]
+tests/test_decode_kivi.py::test_kivi_more_splits_than_tiles PASSED       [ 50%]
+tests/test_decode_kivi.py::test_kivi_large_logits PASSED                 [ 52%]
+tests/test_decode_kivi.py::test_kivi_batch_and_head_dim_64 PASSED        [ 54%]
+tests/test_decode_kivi.py::test_kivi_long_context[2] PASSED              [ 56%]
+tests/test_decode_kivi.py::test_kivi_long_context[4] PASSED              [ 58%]
+tests/test_decode_kivi.py::test_kivi_rejects_group_larger_than_tile PASSED [ 60%]
+tests/test_kivi_attention.py::test_fake_quant_matches_cache[2-128-1000] PASSED [ 62%]
+tests/test_kivi_attention.py::test_fake_quant_matches_cache[4-128-129] PASSED [ 64%]
+tests/test_kivi_attention.py::test_fake_quant_matches_cache[2-0-70] PASSED [ 66%]
+tests/test_kivi_attention.py::test_fake_quant_matches_cache[4-128-50] PASSED [ 68%]
+tests/test_kivi_attention.py::test_bits16_is_identity PASSED             [ 70%]
+tests/test_kivi_attention.py::test_tiny_model_bits16_matches_sdpa PASSED [ 72%]
+tests/test_kivi_attention.py::test_tiny_model_kivi_changes_decode_only PASSED [ 74%]
+tests/test_quant.py::test_pack_roundtrip[2] PASSED                       [ 76%]
+tests/test_quant.py::test_pack_roundtrip[4] PASSED                       [ 78%]
+tests/test_quant.py::test_pack_layout PASSED                             [ 80%]
+tests/test_quant.py::test_k_roundtrip_error_bound[2] PASSED              [ 82%]
+tests/test_quant.py::test_k_roundtrip_error_bound[4] PASSED              [ 84%]
+tests/test_quant.py::test_v_roundtrip_error_bound[2] PASSED              [ 86%]
+tests/test_quant.py::test_v_roundtrip_error_bound[4] PASSED              [ 88%]
+tests/test_quant.py::test_constant_group_no_nan[0.0] PASSED              [ 90%]
+tests/test_quant.py::test_constant_group_no_nan[3.0] PASSED              [ 92%]
+tests/test_quant.py::test_k_is_per_channel PASSED                        [ 94%]
+tests/test_quant.py::test_rejects_ragged_k_groups PASSED                 [ 96%]
+tests/test_timing.py::test_graph_timing_removes_launch_overhead PASSED   [ 98%]
+tests/test_timing.py::test_graph_timing_matches_eager_when_gpu_bound PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_decode_fp16.py::test_mha_matches_sdpa[1]
+  /usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:283: UserWarning: 
+      Found GPU0 Quadro RTX 6000 which is of cuda capability 7.5.
+      Minimum and Maximum cuda capability supported by this version of PyTorch is
+      (7.5) - (12.0)
+      
+    warnings.warn(
+
+tests/test_decode_fp16.py::test_mha_matches_sdpa[1]
+  /usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:304: UserWarning: 
+      Please install PyTorch with a following CUDA
+      configurations:  12.6 12.8 12.9 following instructions at
+      https://pytorch.org/get-started/locally/
+      
+    warnings.warn(matched_cuda_warn.format(matched_arches))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 51 passed, 2 warnings in 187.11s (0:03:07) ==================
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 04:36:18
+Job ID:        7190525
+User ID:       user
+Account:       coc
+Job name:      test-gpu-rtx_6000
+Resources:     cpu=4,gres/gpu:rtx_6000=1,mem=16G,node=1
+Rsrc Used:     cput=00:13:04,vmem=0,walltime=00:03:16,mem=2534708K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-7-0
+---------------------------------------

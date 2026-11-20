@@ -1,0 +1,28 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 03:38:34
+Job ID:    7189433
+User ID:   user
+Account:   coc
+Job name:  ppl-b16-r128
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:04<23:41,  4.22s/it]Loading weights:  54%|█████▍    | 183/338 [00:04<00:02, 56.87it/s]Loading weights:  67%|██████▋   | 225/338 [00:05<00:01, 58.72it/s]Loading weights:  74%|███████▍  | 251/338 [00:05<00:01, 58.42it/s]Loading weights:  80%|███████▉  | 269/338 [00:05<00:01, 55.89it/s]Loading weights:  83%|████████▎ | 282/338 [00:06<00:01, 55.75it/s]Loading weights:  87%|████████▋ | 293/338 [00:06<00:00, 54.67it/s]Loading weights:  90%|████████▉ | 303/338 [00:06<00:00, 57.50it/s]Loading weights:  92%|█████████▏| 312/338 [00:06<00:00, 60.39it/s]Loading weights:  95%|█████████▍| 321/338 [00:06<00:00, 59.92it/s]Loading weights:  97%|█████████▋| 329/338 [00:07<00:00, 54.11it/s]Loading weights: 100%|██████████| 338/338 [00:07<00:00, 48.02it/s]
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /home/user/scratch/hf/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Fri Nov 20 00:02:09 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+chunks done, running ppl 8.1693
+chunks done, running ppl 8.6465
+PPL bits=16 residual=128 ppl=8.6465 tokens=49120 job=7189433
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 03:39:50
+Job ID:        7189433
+User ID:       user
+Account:       coc
+Job name:      ppl-b16-r128
+Resources:     cpu=4,gres/gpu:l40s=1,mem=32G,node=1
+Rsrc Used:     cput=00:05:04,vmem=0,walltime=00:01:16,mem=7279316K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-25-0
+---------------------------------------

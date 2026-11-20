@@ -1,0 +1,28 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 03:45:08
+Job ID:    7189436
+User ID:   user
+Account:   coc
+Job name:  ppl-b4-r0
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:24,  3.97it/s]Loading weights:  40%|███▉      | 135/338 [00:00<00:00, 481.60it/s]Loading weights:  63%|██████▎   | 212/338 [00:00<00:00, 502.54it/s]Loading weights:  82%|████████▏ | 278/338 [00:00<00:00, 491.44it/s]Loading weights: 100%|█████████▉| 337/338 [00:00<00:00, 497.28it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 447.14it/s]
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /home/user/scratch/hf/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Fri Nov 20 00:02:09 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+chunks done, running ppl 8.1979
+chunks done, running ppl 8.6775
+PPL bits=4 residual=0 ppl=8.6775 tokens=49120 job=7189436
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 03:47:35
+Job ID:        7189436
+User ID:       user
+Account:       coc
+Job name:      ppl-b4-r0
+Resources:     cpu=4,gres/gpu:l40s=1,mem=32G,node=1
+Rsrc Used:     cput=00:09:52,vmem=0,walltime=00:02:28,mem=4188272K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-25-0
+---------------------------------------

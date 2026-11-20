@@ -1,0 +1,258 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 04:49:41
+Job ID:    7190798
+User ID:   user
+Account:   coc
+Job name:  bench-rtx_6000
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 Quadro RTX 6000 which is of cuda capability 7.5.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (7.5) - (12.0)
+    
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:304: UserWarning: 
+    Please install PyTorch with a following CUDA
+    configurations:  12.6 12.8 12.9 following instructions at
+    https://pytorch.org/get-started/locally/
+    
+  warnings.warn(matched_cuda_warn.format(matched_arches))
+Quadro RTX 6000 torch 2.9.0a0+145a3a7bda.nv25.10 -> /scratch/user/attention_exp/results/raw/rtx6000-7190798.csv
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=32 ctx=512 bits=16 ms=0.0397 ms_eager=0.0410 bytes=8404992 gbps=211.9 pct_peak=31.5
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=32 ctx=512 bits=16 ms=0.0472 ms_eager=0.1558 bytes=8404992 gbps=178.1 pct_peak=26.5
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=32 ctx=512 bits=4 ms=0.0477 ms_eager=0.1904 bytes=4079616 gbps=85.5 pct_peak=12.7
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=32 ctx=512 bits=2 ms=0.0468 ms_eager=0.1940 bytes=3293184 gbps=70.4 pct_peak=10.5
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=32 ctx=1024 bits=16 ms=0.0610 ms_eager=0.0622 bytes=16793600 gbps=275.2 pct_peak=40.9
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=32 ctx=1024 bits=16 ms=0.0547 ms_eager=0.1560 bytes=16793600 gbps=307.1 pct_peak=45.7
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=32 ctx=1024 bits=4 ms=0.0660 ms_eager=0.1943 bytes=6701056 gbps=101.5 pct_peak=15.1
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=32 ctx=1024 bits=2 ms=0.0640 ms_eager=0.1936 bytes=4866048 gbps=76.0 pct_peak=11.3
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=32 ctx=2048 bits=16 ms=0.1167 ms_eager=0.1179 bytes=33570816 gbps=287.7 pct_peak=42.8
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=32 ctx=2048 bits=16 ms=0.0807 ms_eager=0.1556 bytes=33570816 gbps=415.9 pct_peak=61.9
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=32 ctx=2048 bits=4 ms=0.1031 ms_eager=0.1932 bytes=11943936 gbps=115.8 pct_peak=17.2
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=32 ctx=2048 bits=2 ms=0.1016 ms_eager=0.1917 bytes=8011776 gbps=78.9 pct_peak=11.7
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=32 ctx=4096 bits=16 ms=0.2278 ms_eager=0.2291 bytes=67125248 gbps=294.6 pct_peak=43.8
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=32 ctx=4096 bits=16 ms=0.1466 ms_eager=0.1581 bytes=67125248 gbps=458.0 pct_peak=68.2
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=32 ctx=4096 bits=4 ms=0.1944 ms_eager=0.2028 bytes=22429696 gbps=115.4 pct_peak=17.2
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=32 ctx=4096 bits=2 ms=0.1668 ms_eager=0.1961 bytes=14303232 gbps=85.7 pct_peak=12.8
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=32 ctx=8192 bits=16 ms=0.4496 ms_eager=0.4509 bytes=134234112 gbps=298.5 pct_peak=44.4
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=32 ctx=8192 bits=16 ms=0.2784 ms_eager=0.2839 bytes=134234112 gbps=482.1 pct_peak=71.7
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=32 ctx=8192 bits=4 ms=0.3599 ms_eager=0.3674 bytes=43401216 gbps=120.6 pct_peak=17.9
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=32 ctx=8192 bits=2 ms=0.3110 ms_eager=0.3180 bytes=26886144 gbps=86.4 pct_peak=12.9
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=32 ctx=16384 bits=16 ms=0.8935 ms_eager=0.8947 bytes=268451840 gbps=300.5 pct_peak=44.7
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=32 ctx=16384 bits=16 ms=0.5421 ms_eager=0.5469 bytes=268451840 gbps=495.2 pct_peak=73.7
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=32 ctx=16384 bits=4 ms=0.6721 ms_eager=0.6896 bytes=85344256 gbps=127.0 pct_peak=18.9
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=32 ctx=16384 bits=2 ms=0.5859 ms_eager=0.5947 bytes=52051968 gbps=88.8 pct_peak=13.2
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=32 ctx=32768 bits=16 ms=1.7808 ms_eager=1.7819 bytes=536887296 gbps=301.5 pct_peak=44.9
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=32 ctx=32768 bits=16 ms=1.0573 ms_eager=1.0601 bytes=536887296 gbps=507.8 pct_peak=75.6
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=32 ctx=32768 bits=4 ms=1.2996 ms_eager=1.3076 bytes=169230336 gbps=130.2 pct_peak=19.4
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=32 ctx=32768 bits=2 ms=1.1603 ms_eager=1.1697 bytes=102383616 gbps=88.2 pct_peak=13.1
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=32 ctx=512 bits=16 ms=0.0421 ms_eager=0.0431 bytes=16809984 gbps=399.7 pct_peak=59.5
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=32 ctx=512 bits=16 ms=0.0527 ms_eager=0.1557 bytes=16809984 gbps=318.8 pct_peak=47.4
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=32 ctx=512 bits=4 ms=0.0715 ms_eager=0.1962 bytes=8159232 gbps=114.1 pct_peak=17.0
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=32 ctx=512 bits=2 ms=0.0668 ms_eager=0.1946 bytes=6586368 gbps=98.6 pct_peak=14.7
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=32 ctx=1024 bits=16 ms=0.0767 ms_eager=0.0775 bytes=33587200 gbps=437.9 pct_peak=65.2
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=32 ctx=1024 bits=16 ms=0.0801 ms_eager=0.1564 bytes=33587200 gbps=419.5 pct_peak=62.4
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=32 ctx=1024 bits=4 ms=0.1281 ms_eager=0.1979 bytes=13402112 gbps=104.6 pct_peak=15.6
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=32 ctx=1024 bits=2 ms=0.1263 ms_eager=0.1943 bytes=9732096 gbps=77.1 pct_peak=11.5
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=32 ctx=2048 bits=16 ms=0.1441 ms_eager=0.1450 bytes=67141632 gbps=465.9 pct_peak=69.3
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=32 ctx=2048 bits=16 ms=0.1473 ms_eager=0.1586 bytes=67141632 gbps=455.7 pct_peak=67.8
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=32 ctx=2048 bits=4 ms=0.1844 ms_eager=0.2005 bytes=23887872 gbps=129.5 pct_peak=19.3
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=32 ctx=2048 bits=2 ms=0.1804 ms_eager=0.1982 bytes=16023552 gbps=88.8 pct_peak=13.2
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=32 ctx=4096 bits=16 ms=0.2767 ms_eager=0.2778 bytes=134250496 gbps=485.2 pct_peak=72.2
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=32 ctx=4096 bits=16 ms=0.2794 ms_eager=0.2862 bytes=134250496 gbps=480.4 pct_peak=71.5
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=32 ctx=4096 bits=4 ms=0.3647 ms_eager=0.3719 bytes=44859392 gbps=123.0 pct_peak=18.3
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=32 ctx=4096 bits=2 ms=0.3045 ms_eager=0.3119 bytes=28606464 gbps=93.9 pct_peak=14.0
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=32 ctx=8192 bits=16 ms=0.5432 ms_eager=0.5443 bytes=268468224 gbps=494.3 pct_peak=73.6
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=32 ctx=8192 bits=16 ms=0.5421 ms_eager=0.5456 bytes=268468224 gbps=495.3 pct_peak=73.7
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=32 ctx=8192 bits=4 ms=0.6760 ms_eager=0.6833 bytes=86802432 gbps=128.4 pct_peak=19.1
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=32 ctx=8192 bits=2 ms=0.5843 ms_eager=0.5911 bytes=53772288 gbps=92.0 pct_peak=13.7
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=32 ctx=16384 bits=16 ms=1.0809 ms_eager=1.0818 bytes=536903680 gbps=496.7 pct_peak=73.9
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=32 ctx=16384 bits=16 ms=1.0541 ms_eager=1.0596 bytes=536903680 gbps=509.3 pct_peak=75.8
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=32 ctx=16384 bits=4 ms=1.3029 ms_eager=1.3105 bytes=170688512 gbps=131.0 pct_peak=19.5
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=32 ctx=16384 bits=2 ms=1.1414 ms_eager=1.1458 bytes=104103936 gbps=91.2 pct_peak=13.6
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=32 ctx=32768 bits=16 ms=2.1413 ms_eager=2.1423 bytes=1073774592 gbps=501.5 pct_peak=74.6
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=32 ctx=32768 bits=16 ms=2.0823 ms_eager=2.0923 bytes=1073774592 gbps=515.7 pct_peak=76.7
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=32 ctx=32768 bits=4 ms=2.5638 ms_eager=2.5727 bytes=338460672 gbps=132.0 pct_peak=19.6
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=32 ctx=32768 bits=2 ms=2.2856 ms_eager=2.2944 bytes=204767232 gbps=89.6 pct_peak=13.3
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=32 ctx=512 bits=16 ms=0.0840 ms_eager=0.0717 bytes=33619968 gbps=400.3 pct_peak=59.6
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=32 ctx=512 bits=16 ms=0.0799 ms_eager=0.1539 bytes=33619968 gbps=420.8 pct_peak=62.6
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=32 ctx=512 bits=4 ms=0.1329 ms_eager=0.1954 bytes=16318464 gbps=122.8 pct_peak=18.3
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=32 ctx=512 bits=2 ms=0.1304 ms_eager=0.1947 bytes=13172736 gbps=101.0 pct_peak=15.0
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=32 ctx=1024 bits=16 ms=0.1352 ms_eager=0.1363 bytes=67174400 gbps=497.0 pct_peak=74.0
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=32 ctx=1024 bits=16 ms=0.1464 ms_eager=0.1585 bytes=67174400 gbps=458.7 pct_peak=68.3
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=32 ctx=1024 bits=4 ms=0.2451 ms_eager=0.2529 bytes=26804224 gbps=109.3 pct_peak=16.3
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=32 ctx=1024 bits=2 ms=0.2405 ms_eager=0.2481 bytes=19464192 gbps=80.9 pct_peak=12.0
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=32 ctx=2048 bits=16 ms=0.2633 ms_eager=0.2646 bytes=134283264 gbps=510.0 pct_peak=75.9
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=32 ctx=2048 bits=16 ms=0.2806 ms_eager=0.2864 bytes=134283264 gbps=478.5 pct_peak=71.2
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=32 ctx=2048 bits=4 ms=0.3503 ms_eager=0.3579 bytes=47775744 gbps=136.4 pct_peak=20.3
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=32 ctx=2048 bits=2 ms=0.3464 ms_eager=0.3534 bytes=32047104 gbps=92.5 pct_peak=13.8
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=32 ctx=4096 bits=16 ms=0.5197 ms_eager=0.5209 bytes=268500992 gbps=516.7 pct_peak=76.9
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=32 ctx=4096 bits=16 ms=0.5435 ms_eager=0.5489 bytes=268500992 gbps=494.0 pct_peak=73.5
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=32 ctx=4096 bits=4 ms=0.6655 ms_eager=0.6727 bytes=89718784 gbps=134.8 pct_peak=20.1
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=32 ctx=4096 bits=2 ms=0.5828 ms_eager=0.5902 bytes=57212928 gbps=98.2 pct_peak=14.6
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=32 ctx=8192 bits=16 ms=1.0333 ms_eager=1.0352 bytes=536936448 gbps=519.6 pct_peak=77.3
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=32 ctx=8192 bits=16 ms=1.0598 ms_eager=1.0664 bytes=536936448 gbps=506.6 pct_peak=75.4
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=32 ctx=8192 bits=4 ms=1.2999 ms_eager=1.3081 bytes=173604864 gbps=133.6 pct_peak=19.9
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=32 ctx=8192 bits=2 ms=1.1281 ms_eager=1.1331 bytes=107544576 gbps=95.3 pct_peak=14.2
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=32 ctx=16384 bits=16 ms=2.0668 ms_eager=2.0683 bytes=1073807360 gbps=519.6 pct_peak=77.3
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=32 ctx=16384 bits=16 ms=2.0843 ms_eager=2.0886 bytes=1073807360 gbps=515.2 pct_peak=76.7
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=32 ctx=16384 bits=4 ms=2.5646 ms_eager=2.5731 bytes=341377024 gbps=133.1 pct_peak=19.8
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=32 ctx=16384 bits=2 ms=2.2672 ms_eager=2.2720 bytes=208207872 gbps=91.8 pct_peak=13.7
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=32 ctx=32768 bits=16 ms=4.1065 ms_eager=4.1083 bytes=2147549184 gbps=523.0 pct_peak=77.8
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=32 ctx=32768 bits=16 ms=4.1545 ms_eager=4.1541 bytes=2147549184 gbps=516.9 pct_peak=76.9
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=32 ctx=32768 bits=4 ms=5.1237 ms_eager=5.1324 bytes=676921344 gbps=132.1 pct_peak=19.7
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=32 ctx=32768 bits=2 ms=4.6251 ms_eager=4.6357 bytes=409534464 gbps=88.5 pct_peak=13.2
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=32 ctx=512 bits=16 ms=0.1635 ms_eager=0.1377 bytes=67239936 gbps=411.4 pct_peak=61.2
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=32 ctx=512 bits=16 ms=0.1456 ms_eager=0.1572 bytes=67239936 gbps=461.8 pct_peak=68.7
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=32 ctx=512 bits=4 ms=0.2493 ms_eager=0.2570 bytes=32636928 gbps=130.9 pct_peak=19.5
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=32 ctx=512 bits=2 ms=0.2454 ms_eager=0.2528 bytes=26345472 gbps=107.3 pct_peak=16.0
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=32 ctx=1024 bits=16 ms=0.2640 ms_eager=0.2656 bytes=134348800 gbps=508.9 pct_peak=75.7
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=32 ctx=1024 bits=16 ms=0.2780 ms_eager=0.2840 bytes=134348800 gbps=483.2 pct_peak=71.9
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=32 ctx=1024 bits=4 ms=0.4718 ms_eager=0.4792 bytes=53608448 gbps=113.6 pct_peak=16.9
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=32 ctx=1024 bits=2 ms=0.4621 ms_eager=0.4696 bytes=38928384 gbps=84.2 pct_peak=12.5
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=32 ctx=2048 bits=16 ms=0.5197 ms_eager=0.5211 bytes=268566528 gbps=516.8 pct_peak=76.9
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=32 ctx=2048 bits=16 ms=0.5420 ms_eager=0.5482 bytes=268566528 gbps=495.5 pct_peak=73.7
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=32 ctx=2048 bits=4 ms=0.6580 ms_eager=0.6656 bytes=95551488 gbps=145.2 pct_peak=21.6
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=32 ctx=2048 bits=2 ms=0.6541 ms_eager=0.6618 bytes=64094208 gbps=98.0 pct_peak=14.6
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=32 ctx=4096 bits=16 ms=1.0304 ms_eager=1.0321 bytes=537001984 gbps=521.1 pct_peak=77.6
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=32 ctx=4096 bits=16 ms=1.0594 ms_eager=1.0632 bytes=537001984 gbps=506.9 pct_peak=75.4
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=32 ctx=4096 bits=4 ms=1.2947 ms_eager=1.3024 bytes=179437568 gbps=138.6 pct_peak=20.6
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=32 ctx=4096 bits=2 ms=1.1469 ms_eager=1.1524 bytes=114425856 gbps=99.8 pct_peak=14.8
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=32 ctx=8192 bits=16 ms=2.0557 ms_eager=2.0572 bytes=1073872896 gbps=522.4 pct_peak=77.7
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=32 ctx=8192 bits=16 ms=2.0904 ms_eager=2.0969 bytes=1073872896 gbps=513.7 pct_peak=76.4
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=32 ctx=8192 bits=4 ms=2.5666 ms_eager=2.5744 bytes=347209728 gbps=135.3 pct_peak=20.1
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=32 ctx=8192 bits=2 ms=2.2531 ms_eager=2.2594 bytes=215089152 gbps=95.5 pct_peak=14.2
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=32 ctx=16384 bits=16 ms=4.1043 ms_eager=4.1060 bytes=2147614720 gbps=523.3 pct_peak=77.9
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=32 ctx=16384 bits=16 ms=4.1438 ms_eager=4.1528 bytes=2147614720 gbps=518.3 pct_peak=77.1
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=32 ctx=16384 bits=4 ms=5.1185 ms_eager=5.1261 bytes=682754048 gbps=133.4 pct_peak=19.8
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=32 ctx=16384 bits=2 ms=4.6657 ms_eager=4.6759 bytes=416415744 gbps=89.3 pct_peak=13.3
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=32 ctx=32768 bits=16 ms=8.2112 ms_eager=8.2145 bytes=4295098368 gbps=523.1 pct_peak=77.8
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=32 ctx=32768 bits=16 ms=8.2971 ms_eager=8.3029 bytes=4295098368 gbps=517.7 pct_peak=77.0
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=32 ctx=32768 bits=4 ms=10.2801 ms_eager=10.2908 bytes=1353842688 gbps=131.7 pct_peak=19.6
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=32 ctx=32768 bits=2 ms=9.2566 ms_eager=9.2522 bytes=819068928 gbps=88.5 pct_peak=13.2
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=8 ctx=512 bits=16 ms=0.1681 ms_eager=0.2422 bytes=2113536 gbps=12.6 pct_peak=1.9
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=8 ctx=512 bits=16 ms=0.1008 ms_eager=0.1566 bytes=2113536 gbps=21.0 pct_peak=3.1
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=8 ctx=512 bits=4 ms=0.0761 ms_eager=0.1954 bytes=1032192 gbps=13.6 pct_peak=2.0
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=8 ctx=512 bits=2 ms=0.0751 ms_eager=0.1984 bytes=835584 gbps=11.1 pct_peak=1.7
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=8 ctx=1024 bits=16 ms=0.3046 ms_eager=0.3088 bytes=4210688 gbps=13.8 pct_peak=2.1
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=8 ctx=1024 bits=16 ms=0.1014 ms_eager=0.1563 bytes=4210688 gbps=41.5 pct_peak=6.2
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=8 ctx=1024 bits=4 ms=0.0881 ms_eager=0.1967 bytes=1687552 gbps=19.2 pct_peak=2.9
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=8 ctx=1024 bits=2 ms=0.0874 ms_eager=0.1961 bytes=1228800 gbps=14.1 pct_peak=2.1
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=8 ctx=2048 bits=16 ms=0.5764 ms_eager=0.5776 bytes=8404992 gbps=14.6 pct_peak=2.2
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=8 ctx=2048 bits=16 ms=0.1072 ms_eager=0.1563 bytes=8404992 gbps=78.4 pct_peak=11.7
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=8 ctx=2048 bits=4 ms=0.1214 ms_eager=0.2005 bytes=2998272 gbps=24.7 pct_peak=3.7
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=8 ctx=2048 bits=2 ms=0.1201 ms_eager=0.1993 bytes=2015232 gbps=16.8 pct_peak=2.5
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=8 ctx=4096 bits=16 ms=1.2083 ms_eager=1.2134 bytes=16793600 gbps=13.9 pct_peak=2.1
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=8 ctx=4096 bits=16 ms=0.1610 ms_eager=0.1674 bytes=16793600 gbps=104.3 pct_peak=15.5
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=8 ctx=4096 bits=4 ms=0.1244 ms_eager=0.2007 bytes=5619712 gbps=45.2 pct_peak=6.7
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=8 ctx=4096 bits=2 ms=0.1226 ms_eager=0.1993 bytes=3588096 gbps=29.3 pct_peak=4.4
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=8 ctx=8192 bits=16 ms=2.5714 ms_eager=2.5747 bytes=33570816 gbps=13.1 pct_peak=1.9
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=8 ctx=8192 bits=16 ms=0.3264 ms_eager=0.3305 bytes=33570816 gbps=102.9 pct_peak=15.3
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=8 ctx=8192 bits=4 ms=0.2845 ms_eager=0.2921 bytes=10862592 gbps=38.2 pct_peak=5.7
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=8 ctx=8192 bits=2 ms=0.2783 ms_eager=0.2862 bytes=6733824 gbps=24.2 pct_peak=3.6
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=8 ctx=16384 bits=16 ms=5.0935 ms_eager=5.0971 bytes=67125248 gbps=13.2 pct_peak=2.0
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=8 ctx=16384 bits=16 ms=0.6499 ms_eager=0.6559 bytes=67125248 gbps=103.3 pct_peak=15.4
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=8 ctx=16384 bits=4 ms=0.5595 ms_eager=0.5672 bytes=21348352 gbps=38.2 pct_peak=5.7
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=8 ctx=16384 bits=2 ms=0.5482 ms_eager=0.5556 bytes=13025280 gbps=23.8 pct_peak=3.5
+gpu=rtx6000 variant=sdpa_fp16 batch=1 hq=32 hkv=8 ctx=32768 bits=16 ms=10.1543 ms_eager=10.1558 bytes=134234112 gbps=13.2 pct_peak=2.0
+gpu=rtx6000 variant=triton_fp16 batch=1 hq=32 hkv=8 ctx=32768 bits=16 ms=1.2490 ms_eager=1.2543 bytes=134234112 gbps=107.5 pct_peak=16.0
+gpu=rtx6000 variant=kivi4 batch=1 hq=32 hkv=8 ctx=32768 bits=4 ms=1.0545 ms_eager=1.0632 bytes=42319872 gbps=40.1 pct_peak=6.0
+gpu=rtx6000 variant=kivi2 batch=1 hq=32 hkv=8 ctx=32768 bits=2 ms=1.0357 ms_eager=1.0443 bytes=25608192 gbps=24.7 pct_peak=3.7
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=8 ctx=512 bits=16 ms=0.3080 ms_eager=0.3101 bytes=4227072 gbps=13.7 pct_peak=2.0
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=8 ctx=512 bits=16 ms=0.1003 ms_eager=0.1577 bytes=4227072 gbps=42.2 pct_peak=6.3
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=8 ctx=512 bits=4 ms=0.0759 ms_eager=0.1989 bytes=2064384 gbps=27.2 pct_peak=4.0
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=8 ctx=512 bits=2 ms=0.0752 ms_eager=0.1972 bytes=1671168 gbps=22.2 pct_peak=3.3
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=8 ctx=1024 bits=16 ms=0.5715 ms_eager=0.5733 bytes=8421376 gbps=14.7 pct_peak=2.2
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=8 ctx=1024 bits=16 ms=0.1084 ms_eager=0.1580 bytes=8421376 gbps=77.7 pct_peak=11.6
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=8 ctx=1024 bits=4 ms=0.1108 ms_eager=0.2006 bytes=3375104 gbps=30.5 pct_peak=4.5
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=8 ctx=1024 bits=2 ms=0.1090 ms_eager=0.1970 bytes=2457600 gbps=22.6 pct_peak=3.4
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=8 ctx=2048 bits=16 ms=1.1062 ms_eager=1.1078 bytes=16809984 gbps=15.2 pct_peak=2.3
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=8 ctx=2048 bits=16 ms=0.1609 ms_eager=0.1672 bytes=16809984 gbps=104.5 pct_peak=15.5
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=8 ctx=2048 bits=4 ms=0.1542 ms_eager=0.2025 bytes=5996544 gbps=38.9 pct_peak=5.8
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=8 ctx=2048 bits=2 ms=0.1497 ms_eager=0.2006 bytes=4030464 gbps=26.9 pct_peak=4.0
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=8 ctx=4096 bits=16 ms=2.3621 ms_eager=2.3623 bytes=33587200 gbps=14.2 pct_peak=2.1
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=8 ctx=4096 bits=16 ms=0.3236 ms_eager=0.3293 bytes=33587200 gbps=103.8 pct_peak=15.4
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=8 ctx=4096 bits=4 ms=0.2846 ms_eager=0.2925 bytes=11239424 gbps=39.5 pct_peak=5.9
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=8 ctx=4096 bits=2 ms=0.2781 ms_eager=0.2860 bytes=7176192 gbps=25.8 pct_peak=3.8
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=8 ctx=8192 bits=16 ms=5.0771 ms_eager=5.0815 bytes=67141632 gbps=13.2 pct_peak=2.0
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=8 ctx=8192 bits=16 ms=0.6363 ms_eager=0.6379 bytes=67141632 gbps=105.5 pct_peak=15.7
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=8 ctx=8192 bits=4 ms=0.5530 ms_eager=0.5607 bytes=21725184 gbps=39.3 pct_peak=5.8
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=8 ctx=8192 bits=2 ms=0.5446 ms_eager=0.5524 bytes=13467648 gbps=24.7 pct_peak=3.7
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=8 ctx=16384 bits=16 ms=10.1030 ms_eager=10.1058 bytes=134250496 gbps=13.3 pct_peak=2.0
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=8 ctx=16384 bits=16 ms=1.2471 ms_eager=1.2546 bytes=134250496 gbps=107.6 pct_peak=16.0
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=8 ctx=16384 bits=4 ms=1.0457 ms_eager=1.0538 bytes=42696704 gbps=40.8 pct_peak=6.1
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=8 ctx=16384 bits=2 ms=1.0271 ms_eager=1.0351 bytes=26050560 gbps=25.4 pct_peak=3.8
+gpu=rtx6000 variant=sdpa_fp16 batch=2 hq=32 hkv=8 ctx=32768 bits=16 ms=20.1947 ms_eager=20.1970 bytes=268468224 gbps=13.3 pct_peak=2.0
+gpu=rtx6000 variant=triton_fp16 batch=2 hq=32 hkv=8 ctx=32768 bits=16 ms=2.3384 ms_eager=2.3384 bytes=268468224 gbps=114.8 pct_peak=17.1
+gpu=rtx6000 variant=kivi4 batch=2 hq=32 hkv=8 ctx=32768 bits=4 ms=2.0282 ms_eager=2.0371 bytes=84639744 gbps=41.7 pct_peak=6.2
+gpu=rtx6000 variant=kivi2 batch=2 hq=32 hkv=8 ctx=32768 bits=2 ms=1.9987 ms_eager=2.0047 bytes=51216384 gbps=25.6 pct_peak=3.8
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=8 ctx=512 bits=16 ms=0.5857 ms_eager=0.5887 bytes=8454144 gbps=14.4 pct_peak=2.1
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=8 ctx=512 bits=16 ms=0.1069 ms_eager=0.1575 bytes=8454144 gbps=79.1 pct_peak=11.8
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=8 ctx=512 bits=4 ms=0.1011 ms_eager=0.2006 bytes=4128768 gbps=40.9 pct_peak=6.1
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=8 ctx=512 bits=2 ms=0.0988 ms_eager=0.1974 bytes=3342336 gbps=33.8 pct_peak=5.0
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=8 ctx=1024 bits=16 ms=1.1071 ms_eager=1.1084 bytes=16842752 gbps=15.2 pct_peak=2.3
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=8 ctx=1024 bits=16 ms=0.1607 ms_eager=0.1667 bytes=16842752 gbps=104.8 pct_peak=15.6
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=8 ctx=1024 bits=4 ms=0.1687 ms_eager=0.2045 bytes=6750208 gbps=40.0 pct_peak=6.0
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=8 ctx=1024 bits=2 ms=0.1655 ms_eager=0.2010 bytes=4915200 gbps=29.7 pct_peak=4.4
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=8 ctx=2048 bits=16 ms=2.1704 ms_eager=2.1742 bytes=33619968 gbps=15.5 pct_peak=2.3
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=8 ctx=2048 bits=16 ms=0.3254 ms_eager=0.3305 bytes=33619968 gbps=103.3 pct_peak=15.4
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=8 ctx=2048 bits=4 ms=0.2950 ms_eager=0.3023 bytes=11993088 gbps=40.7 pct_peak=6.0
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=8 ctx=2048 bits=2 ms=0.2923 ms_eager=0.2996 bytes=8060928 gbps=27.6 pct_peak=4.1
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=8 ctx=4096 bits=16 ms=4.6777 ms_eager=4.6765 bytes=67174400 gbps=14.4 pct_peak=2.1
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=8 ctx=4096 bits=16 ms=0.6296 ms_eager=0.6362 bytes=67174400 gbps=106.7 pct_peak=15.9
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=8 ctx=4096 bits=4 ms=0.5480 ms_eager=0.5557 bytes=22478848 gbps=41.0 pct_peak=6.1
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=8 ctx=4096 bits=2 ms=0.5381 ms_eager=0.5456 bytes=14352384 gbps=26.7 pct_peak=4.0
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=8 ctx=8192 bits=16 ms=10.1368 ms_eager=10.1395 bytes=134283264 gbps=13.2 pct_peak=2.0
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=8 ctx=8192 bits=16 ms=1.2370 ms_eager=1.2379 bytes=134283264 gbps=108.6 pct_peak=16.2
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=8 ctx=8192 bits=4 ms=1.0483 ms_eager=1.0565 bytes=43450368 gbps=41.4 pct_peak=6.2
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=8 ctx=8192 bits=2 ms=1.0308 ms_eager=1.0387 bytes=26935296 gbps=26.1 pct_peak=3.9
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=8 ctx=16384 bits=16 ms=20.2045 ms_eager=20.2037 bytes=268500992 gbps=13.3 pct_peak=2.0
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=8 ctx=16384 bits=16 ms=2.3358 ms_eager=2.3426 bytes=268500992 gbps=115.0 pct_peak=17.1
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=8 ctx=16384 bits=4 ms=2.0317 ms_eager=2.0400 bytes=85393408 gbps=42.0 pct_peak=6.3
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=8 ctx=16384 bits=2 ms=1.9990 ms_eager=2.0075 bytes=52101120 gbps=26.1 pct_peak=3.9
+gpu=rtx6000 variant=sdpa_fp16 batch=4 hq=32 hkv=8 ctx=32768 bits=16 ms=40.3598 ms_eager=40.3721 bytes=536936448 gbps=13.3 pct_peak=2.0
+gpu=rtx6000 variant=triton_fp16 batch=4 hq=32 hkv=8 ctx=32768 bits=16 ms=4.5041 ms_eager=4.5086 bytes=536936448 gbps=119.2 pct_peak=17.7
+gpu=rtx6000 variant=kivi4 batch=4 hq=32 hkv=8 ctx=32768 bits=4 ms=4.0363 ms_eager=4.0431 bytes=169279488 gbps=41.9 pct_peak=6.2
+gpu=rtx6000 variant=kivi2 batch=4 hq=32 hkv=8 ctx=32768 bits=2 ms=3.9630 ms_eager=3.9698 bytes=102432768 gbps=25.8 pct_peak=3.8
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=8 ctx=512 bits=16 ms=1.1398 ms_eager=1.1412 bytes=16908288 gbps=14.8 pct_peak=2.2
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=8 ctx=512 bits=16 ms=0.1604 ms_eager=0.1669 bytes=16908288 gbps=105.4 pct_peak=15.7
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=8 ctx=512 bits=4 ms=0.1773 ms_eager=0.2043 bytes=8257536 gbps=46.6 pct_peak=6.9
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=8 ctx=512 bits=2 ms=0.1764 ms_eager=0.2027 bytes=6684672 gbps=37.9 pct_peak=5.6
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=8 ctx=1024 bits=16 ms=2.1832 ms_eager=2.1861 bytes=33685504 gbps=15.4 pct_peak=2.3
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=8 ctx=1024 bits=16 ms=0.3281 ms_eager=0.3314 bytes=33685504 gbps=102.7 pct_peak=15.3
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=8 ctx=1024 bits=4 ms=0.3123 ms_eager=0.3206 bytes=13500416 gbps=43.2 pct_peak=6.4
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=8 ctx=1024 bits=2 ms=0.3040 ms_eager=0.3125 bytes=9830400 gbps=32.3 pct_peak=4.8
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=8 ctx=2048 bits=16 ms=4.3023 ms_eager=4.3051 bytes=67239936 gbps=15.6 pct_peak=2.3
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=8 ctx=2048 bits=16 ms=0.6356 ms_eager=0.6406 bytes=67239936 gbps=105.8 pct_peak=15.7
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=8 ctx=2048 bits=4 ms=0.5591 ms_eager=0.5674 bytes=23986176 gbps=42.9 pct_peak=6.4
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=8 ctx=2048 bits=2 ms=0.5562 ms_eager=0.5645 bytes=16121856 gbps=29.0 pct_peak=4.3
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=8 ctx=4096 bits=16 ms=9.3181 ms_eager=9.3174 bytes=134348800 gbps=14.4 pct_peak=2.1
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=8 ctx=4096 bits=16 ms=1.2361 ms_eager=1.2417 bytes=134348800 gbps=108.7 pct_peak=16.2
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=8 ctx=4096 bits=4 ms=1.0382 ms_eager=1.0459 bytes=44957696 gbps=43.3 pct_peak=6.4
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=8 ctx=4096 bits=2 ms=1.0213 ms_eager=1.0290 bytes=28704768 gbps=28.1 pct_peak=4.2
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=8 ctx=8192 bits=16 ms=20.2459 ms_eager=20.2415 bytes=268566528 gbps=13.3 pct_peak=2.0
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=8 ctx=8192 bits=16 ms=2.3133 ms_eager=2.3187 bytes=268566528 gbps=116.1 pct_peak=17.3
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=8 ctx=8192 bits=4 ms=2.0429 ms_eager=2.0515 bytes=86900736 gbps=42.5 pct_peak=6.3
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=8 ctx=8192 bits=2 ms=2.0106 ms_eager=2.0195 bytes=53870592 gbps=26.8 pct_peak=4.0
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=8 ctx=16384 bits=16 ms=40.3693 ms_eager=40.3749 bytes=537001984 gbps=13.3 pct_peak=2.0
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=8 ctx=16384 bits=16 ms=4.5040 ms_eager=4.5055 bytes=537001984 gbps=119.2 pct_peak=17.7
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=8 ctx=16384 bits=4 ms=4.0206 ms_eager=4.0279 bytes=170786816 gbps=42.5 pct_peak=6.3
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=8 ctx=16384 bits=2 ms=3.9498 ms_eager=3.9573 bytes=104202240 gbps=26.4 pct_peak=3.9
+gpu=rtx6000 variant=sdpa_fp16 batch=8 hq=32 hkv=8 ctx=32768 bits=16 ms=80.6746 ms_eager=80.6939 bytes=1073872896 gbps=13.3 pct_peak=2.0
+gpu=rtx6000 variant=triton_fp16 batch=8 hq=32 hkv=8 ctx=32768 bits=16 ms=8.9201 ms_eager=8.9212 bytes=1073872896 gbps=120.4 pct_peak=17.9
+gpu=rtx6000 variant=kivi4 batch=8 hq=32 hkv=8 ctx=32768 bits=4 ms=7.9839 ms_eager=7.9934 bytes=338558976 gbps=42.4 pct_peak=6.3
+gpu=rtx6000 variant=kivi2 batch=8 hq=32 hkv=8 ctx=32768 bits=2 ms=7.8604 ms_eager=7.8656 bytes=204865536 gbps=26.1 pct_peak=3.9
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 04:56:48
+Job ID:        7190798
+User ID:       user
+Account:       coc
+Job name:      bench-rtx_6000
+Resources:     cpu=4,gres/gpu:rtx_6000=1,mem=32G,node=1
+Rsrc Used:     cput=00:28:28,vmem=0,walltime=00:07:07,mem=2149628K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-7-0
+---------------------------------------
