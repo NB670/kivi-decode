@@ -11,7 +11,5 @@
 
 # Runs pytest inside the PyTorch container. Extra arguments go to pytest.
 # The cpu variant has no GPU, so Triton kernels run through TRITON_INTERPRET=1 (see tests/conftest.py).
-module purge
-module load pytorch/25.10
-cd "$SLURM_SUBMIT_DIR"
+source scripts/env.sh
 python -m pytest -v "$@"

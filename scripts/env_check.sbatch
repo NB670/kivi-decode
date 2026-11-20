@@ -10,7 +10,6 @@
 #SBATCH -t 00:10:00
 #SBATCH -o logs/%x-%j.out
 
-module purge
-module load pytorch/25.10
-cd "$SLURM_SUBMIT_DIR"
+source scripts/env.sh
+apptainer exec --nv "$PYTORCH_25_10_SIF" sh -c "ls /.singularity.d/libs | grep libcuda" 2>&1 | head -3
 python tools/env_check.py

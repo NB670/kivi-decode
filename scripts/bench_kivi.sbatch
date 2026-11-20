@@ -12,7 +12,5 @@
 
 # Override the GPU like Part 1: sbatch --gres=gpu:l40s:1 -J bench-l40s scripts/bench_kivi.sbatch
 # Extra arguments go to bench_kivi.py (for example --skip-triton).
-module purge
-module load pytorch/25.10
-cd "$SLURM_SUBMIT_DIR"
+source scripts/env.sh
 python benchmarks/bench_kivi.py --shape both "$@"
