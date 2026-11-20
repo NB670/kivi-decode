@@ -1,0 +1,42 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 01:10:36
+Job ID:    7186496
+User ID:   user
+Account:   coc
+Job name:  env-rtx_6000
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+ls: cannot access '/.singularity.d/libs/libcuda*': No such file or directory
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 Quadro RTX 6000 which is of cuda capability 7.5.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (7.5) - (12.0)
+    
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:304: UserWarning: 
+    Please install PyTorch with a following CUDA
+    configurations:  12.6 12.8 12.9 following instructions at
+    https://pytorch.org/get-started/locally/
+    
+  warnings.warn(matched_cuda_warn.format(matched_arches))
+torch 2.9.0a0+145a3a7bda.nv25.10 triton 3.4.0
+device Quadro RTX 6000 (7, 5)
+TRITON_OK max_err=3.81e-06
+transformers 5.23.0
+datasets 5.2.0
+matplotlib 3.10.7
+pytest 8.1.1
+numpy 2.1.0
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 01:11:49
+Job ID:        7186496
+User ID:       user
+Account:       coc
+Job name:      env-rtx_6000
+Resources:     cpu=4,gres/gpu:rtx_6000=1,mem=16G,node=1
+Rsrc Used:     cput=00:04:52,vmem=0,walltime=00:01:13,mem=2034744K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-5-0
+---------------------------------------

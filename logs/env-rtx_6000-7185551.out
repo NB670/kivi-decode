@@ -1,0 +1,42 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 00:04:06
+Job ID:    7185551
+User ID:   user
+Account:   coc
+Job name:  env-rtx_6000
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 Quadro RTX 6000 which is of cuda capability 7.5.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (7.5) - (12.0)
+    
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:304: UserWarning: 
+    Please install PyTorch with a following CUDA
+    configurations:  12.6 12.8 12.9 following instructions at
+    https://pytorch.org/get-started/locally/
+    
+  warnings.warn(matched_cuda_warn.format(matched_arches))
+torch 2.9.0a0+145a3a7bda.nv25.10 triton 3.4.0
+device Quadro RTX 6000 (7, 5)
+TRITON_FAIL AssertionError libcuda.so cannot found!
+Possible files are located at ['/usr/local/cuda/compat/lib/libcuda.so.1'].Please create a symlink of libcuda.so to any of the files.
+MISSING transformers No module named 'transformers'
+MISSING datasets No module named 'datasets'
+matplotlib 3.10.7
+pytest 8.1.1
+numpy 2.1.0
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 00:04:15
+Job ID:        7185551
+User ID:       user
+Account:       coc
+Job name:      env-rtx_6000
+Resources:     cpu=4,gres/gpu:rtx_6000=1,mem=16G,node=1
+Rsrc Used:     cput=00:00:40,vmem=0,walltime=00:00:10,mem=873316K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-7-0
+---------------------------------------
