@@ -1,0 +1,22 @@
+---------------------------------------
+Begin Slurm Prolog: Oct-09-2026 06:33:16
+Job ID:    6124401
+User ID:   user
+Account:   coc
+Job name:  ncu-a100
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+==WARNING== No kernels were profiled.
+---------------------------------------
+Begin Slurm Epilog: Oct-09-2026 06:33:23
+Job ID:        6124401
+User ID:       user
+Account:       coc
+Job name:      ncu-a100
+Resources:     cpu=4,gres/gpu:a100=1,mem=16G,node=1
+Rsrc Used:     cput=00:00:28,vmem=0,walltime=00:00:07,mem=922096K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-007-33-0
+---------------------------------------

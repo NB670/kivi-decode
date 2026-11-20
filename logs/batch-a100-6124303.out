@@ -1,0 +1,30 @@
+---------------------------------------
+Begin Slurm Prolog: Oct-09-2026 06:19:33
+Job ID:    6124303
+User ID:   user
+Account:   coc
+Job name:  batch-a100
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+NVIDIA A100-PCIE-40GB
+seq=512 batch=1 fused=0.0868
+seq=512 batch=2 fused=0.0453
+seq=512 batch=4 fused=0.0589
+seq=512 batch=8 fused=0.1209
+seq=16384 batch=1 fused=0.2461
+seq=16384 batch=2 fused=0.4006
+seq=16384 batch=4 fused=0.7749
+seq=16384 batch=8 fused=2.1730
+---------------------------------------
+Begin Slurm Epilog: Oct-09-2026 06:19:39
+Job ID:        6124303
+User ID:       user
+Account:       coc
+Job name:      batch-a100
+Resources:     cpu=4,gres/gpu:a100=1,mem=16G,node=1
+Rsrc Used:     cput=00:00:24,vmem=0,walltime=00:00:06,mem=886768K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-007-33-0
+---------------------------------------

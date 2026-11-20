@@ -1,0 +1,26 @@
+---------------------------------------
+Begin Slurm Prolog: Oct-08-2026 03:18:47
+Job ID:    6099646
+User ID:   user
+Account:   coc
+Job name:  check-gpu
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+GPU 0: NVIDIA A100-PCIE-40GB (UUID: GPU-REDACTED)
+torch 2.9.0a0+145a3a7bda.nv25.10
+cuda 13.0
+available True
+device NVIDIA A100-PCIE-40GB
+---------------------------------------
+Begin Slurm Epilog: Oct-08-2026 03:18:56
+Job ID:        6099646
+User ID:       user
+Account:       coc
+Job name:      check-gpu
+Resources:     cpu=4,gres/gpu:a100=1,mem=16G,node=1
+Rsrc Used:     cput=00:00:40,vmem=0,walltime=00:00:10,mem=1012376K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-007-33-0
+---------------------------------------

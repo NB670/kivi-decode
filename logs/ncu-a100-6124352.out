@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Oct-09-2026 06:26:31
+Job ID:    6124352
+User ID:   user
+Account:   coc
+Job name:  ncu-a100
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+/usr/bin/python: can't open file '/scratch/user/attention_exp/benchmarks/profile_one.py': [Errno 2] No such file or directory
+==ERROR== The application returned an error code (2).
+---------------------------------------
+Begin Slurm Epilog: Oct-09-2026 06:26:34
+Job ID:        6124352
+User ID:       user
+Account:       coc
+Job name:      ncu-a100
+Resources:     cpu=4,gres/gpu:a100=1,mem=16G,node=1
+Rsrc Used:     cput=00:00:12,vmem=0,walltime=00:00:03,mem=99688K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-007-33-0
+---------------------------------------

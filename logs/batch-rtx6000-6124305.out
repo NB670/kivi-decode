@@ -1,0 +1,42 @@
+---------------------------------------
+Begin Slurm Prolog: Oct-09-2026 06:19:33
+Job ID:    6124305
+User ID:   user
+Account:   coc
+Job name:  batch-rtx6000
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 Quadro RTX 6000 which is of cuda capability 7.5.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (7.5) - (12.0)
+    
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:304: UserWarning: 
+    Please install PyTorch with a following CUDA
+    configurations:  12.6 12.8 12.9 following instructions at
+    https://pytorch.org/get-started/locally/
+    
+  warnings.warn(matched_cuda_warn.format(matched_arches))
+Quadro RTX 6000
+seq=512 batch=1 fused=0.0419
+seq=512 batch=2 fused=0.0486
+seq=512 batch=4 fused=0.0760
+seq=512 batch=8 fused=0.1435
+seq=16384 batch=1 fused=0.9034
+seq=16384 batch=2 fused=1.0736
+seq=16384 batch=4 fused=2.0698
+seq=16384 batch=8 fused=4.1006
+---------------------------------------
+Begin Slurm Epilog: Oct-09-2026 06:19:43
+Job ID:        6124305
+User ID:       user
+Account:       coc
+Job name:      batch-rtx6000
+Resources:     cpu=4,gres/gpu:rtx_6000=1,mem=16G,node=1
+Rsrc Used:     cput=00:00:36,vmem=0,walltime=00:00:09,mem=807960K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-5-0
+---------------------------------------

@@ -1,0 +1,30 @@
+---------------------------------------
+Begin Slurm Prolog: Oct-09-2026 06:19:33
+Job ID:    6124304
+User ID:   user
+Account:   coc
+Job name:  batch-l40s
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+NVIDIA L40S
+seq=512 batch=1 fused=0.0208
+seq=512 batch=2 fused=0.0210
+seq=512 batch=4 fused=0.0209
+seq=512 batch=8 fused=0.0453
+seq=16384 batch=1 fused=0.3678
+seq=16384 batch=2 fused=0.7239
+seq=16384 batch=4 fused=1.4334
+seq=16384 batch=8 fused=2.8387
+---------------------------------------
+Begin Slurm Epilog: Oct-09-2026 06:19:41
+Job ID:        6124304
+User ID:       user
+Account:       coc
+Job name:      batch-l40s
+Resources:     cpu=4,gres/gpu:l40s=1,mem=16G,node=1
+Rsrc Used:     cput=00:00:32,vmem=0,walltime=00:00:08,mem=876944K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-21-0
+---------------------------------------

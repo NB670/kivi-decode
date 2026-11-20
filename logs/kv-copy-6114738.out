@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Oct-08-2026 22:26:07
+Job ID:    6114738
+User ID:   user
+Account:   coc
+Job name:  kv-copy
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+shape=(1, 32, 8192, 128) dtype=torch.float16
+ms=0.1701 bytes=268435456 GB/s=1578.2
+qk ms=0.0509 bytes=67641344 GB/s=1327.8
+---------------------------------------
+Begin Slurm Epilog: Oct-08-2026 22:26:13
+Job ID:        6114738
+User ID:       user
+Account:       coc
+Job name:      kv-copy
+Resources:     cpu=4,gres/gpu:a100=1,mem=16G,node=1
+Rsrc Used:     cput=00:00:24,vmem=0,walltime=00:00:06,mem=1138624K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-15-0
+---------------------------------------
