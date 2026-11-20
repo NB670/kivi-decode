@@ -10,6 +10,7 @@ Splitting the sequence is what fills the GPU at batch 1: with 32 heads and no
 split there would be only 32 programs for 100+ SMs.
 """
 import math
+import os
 
 import torch
 import triton
@@ -18,6 +19,25 @@ import triton.language as tl
 BLOCK_N = 64  # tokens per tile
 MAX_SPLITS = 64
 TOKENS_PER_SPLIT = 512
+
+
+def _configs():
+    """Pipeline depth and warp count, tuned per GPU.
+
+    Triton pipelines 3 stages by default on sm80+. The KIVI loop loads six tiles
+    per step (packed bytes, scales and zeros for K and V), so at head dim 128 that
+    needs 139 KB of shared memory: fine on A100 (163 KB), over the limit on L40S
+    (99 KB). The autotuner drops configs that raise OutOfResources. The CPU
+    interpreter gets one config, which skips benchmarking.
+    """
+    if os.environ.get("TRITON_INTERPRET") == "1":
+        return [triton.Config({}, num_stages=1, num_warps=4)]
+    return [triton.Config({}, num_stages=s, num_warps=w) for s in (1, 2, 3) for w in (4, 8)]
+
+
+# One tuning per (head dim, query block, bits, tokens per split); the kernels only write their outputs, so reruns are safe.
+_autotune = triton.autotune(configs=_configs(), key=["D", "QB", "chunk"])
+_autotune_kivi = triton.autotune(configs=_configs(), key=["D", "QB", "BITS", "chunk"])
 
 
 def _num_splits(length: int, num_splits: int | None) -> int:
@@ -66,6 +86,7 @@ def _load_q(Q, b, hkv, Hq, GROUPS, QB: tl.constexpr, D: tl.constexpr):
     return tl.load(Q + (b * Hq + hq)[:, None] * D + d[None, :], mask=(rows < GROUPS)[:, None], other=0.0)
 
 
+@_autotune
 @triton.jit
 def _fp16_partial_kernel(Q, K, V, M, Lsum, Acc,
                          length, chunk, Hq, Hkv, GROUPS, S, sm_scale,
@@ -162,6 +183,7 @@ def decode_fp16(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, num_splits: i
     return _reduce_partials(m, l, acc)
 
 
+@_autotune_kivi
 @triton.jit
 def _kivi_partial_kernel(Q, Kp, Ks, Kz, Vp, Vs, Vz, Kr, Vr, M, Lsum, Acc,
                          q_len, res_len, cap, res_cap, chunk, Hq, Hkv, GROUPS, S, sm_scale,
