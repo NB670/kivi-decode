@@ -2,6 +2,10 @@
 
 Every Triton result is checked for correctness before it is timed. Rows go to
 results/raw/<gpu>-<job id>.csv and are also printed as they finish.
+
+``ms`` is GPU time from CUDA-graph replay, the way a serving engine runs a decode
+step. ``ms_eager`` is Part 1's method: back-to-back Python calls, which includes
+launch cost. Bandwidth columns use ``ms``.
 """
 import argparse
 import csv
@@ -17,14 +21,14 @@ import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
 from bytes_model import bytes_fp16, bytes_kivi  # noqa: E402
-from timing import median_ms  # noqa: E402
+from timing import median_graph_ms, median_ms  # noqa: E402
 
 # DRAM ratings in GB/s, same figures as Part 1.
 GPUS = {"A100": ("a100", 1555), "L40S": ("l40s", 864), "RTX 6000": ("rtx6000", 672)}
 SHAPES = {"mha": (32, 32), "gqa": (32, 8)}
 D = 128
 GROUP, RESIDUAL = 32, 128
-FIELDS = ["gpu", "variant", "batch", "hq", "hkv", "ctx", "bits", "ms", "bytes", "gbps", "pct_peak", "job_id"]
+FIELDS = ["gpu", "variant", "batch", "hq", "hkv", "ctx", "bits", "ms", "ms_eager", "bytes", "gbps", "pct_peak", "job_id"]
 TOL = dict(atol=2e-3, rtol=2e-3)
 
 
@@ -82,10 +86,11 @@ def main():
         writer = csv.DictWriter(fh, FIELDS)
         writer.writeheader()
 
-        def emit(variant, B, Hq, Hkv, L, bits, ms, nbytes):
+        def emit(variant, B, Hq, Hkv, L, bits, fn, nbytes):
+            ms, ms_eager = median_graph_ms(fn), median_ms(fn)
             gbps = nbytes / (ms * 1e-3) / 1e9
             row = dict(gpu=slug, variant=variant, batch=B, hq=Hq, hkv=Hkv, ctx=L, bits=bits,
-                       ms=f"{ms:.4f}", bytes=nbytes, gbps=f"{gbps:.1f}", pct_peak=f"{100 * gbps / peak:.1f}", job_id=job)
+                       ms=f"{ms:.4f}", ms_eager=f"{ms_eager:.4f}", bytes=nbytes, gbps=f"{gbps:.1f}", pct_peak=f"{100 * gbps / peak:.1f}", job_id=job)
             writer.writerow(row)
             fh.flush()
             print(" ".join(f"{k}={row[k]}" for k in FIELDS[:-1]), flush=True)
@@ -106,13 +111,13 @@ def main():
                     v = torch.randn_like(k)
                     fp16_bytes = bytes_fp16(B, Hq, Hkv, L, D)
 
-                    emit("sdpa_fp16", B, Hq, Hkv, L, 16, median_ms(lambda: sdpa(q, k, v)), fp16_bytes)
+                    emit("sdpa_fp16", B, Hq, Hkv, L, 16, lambda: sdpa(q, k, v), fp16_bytes)
                     if args.skip_triton:
                         continue
 
                     ref = sdpa(q, k, v).float()
                     torch.testing.assert_close(decode_fp16(q, k, v).float(), ref, **TOL)
-                    emit("triton_fp16", B, Hq, Hkv, L, 16, median_ms(lambda: decode_fp16(q, k, v)), fp16_bytes)
+                    emit("triton_fp16", B, Hq, Hkv, L, 16, lambda: decode_fp16(q, k, v), fp16_bytes)
 
                     for bits in (4, 2):
                         cache = build_cache(k, v, bits)
@@ -120,8 +125,7 @@ def main():
                         ref = F.scaled_dot_product_attention(q.float(), expand(kd, groups).float(), expand(vd, groups).float())
                         torch.testing.assert_close(decode_kivi(q, cache).float(), ref, **TOL)
                         del kd, vd, ref
-                        ms = median_ms(lambda: decode_kivi(q, cache))
-                        emit(f"kivi{bits}", B, Hq, Hkv, L, bits, ms, bytes_kivi(cache, Hq))
+                        emit(f"kivi{bits}", B, Hq, Hkv, L, bits, lambda: decode_kivi(q, cache), bytes_kivi(cache, Hq))
                         del cache
                     del q, k, v
                     torch.cuda.empty_cache()
