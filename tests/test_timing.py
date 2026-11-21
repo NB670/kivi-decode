@@ -28,6 +28,16 @@ def test_graph_timing_removes_launch_overhead():
 def test_graph_timing_matches_eager_when_gpu_bound():
     from timing import median_graph_ms, median_ms
 
+    import time
+
     a = torch.randn(4096, 4096, device="cuda", dtype=torch.float16)
-    eager, graph = median_ms(lambda: a @ a), median_graph_ms(lambda: a @ a)
-    assert graph == pytest.approx(eager, rel=0.15)
+    # Bring the GPU up to its boost clock first. On the A100 PCIe, 10 warm-up calls (~9 ms) left
+    # the first measurement at a lower clock: eager 0.92 ms vs graph 0.70 ms (job 7190327).
+    t0 = time.perf_counter()
+    while time.perf_counter() - t0 < 1.0:
+        a @ a
+        torch.cuda.synchronize()
+    eager_before = median_ms(lambda: a @ a)
+    graph = median_graph_ms(lambda: a @ a)
+    eager_after = median_ms(lambda: a @ a)
+    assert graph == pytest.approx(min(eager_before, eager_after), rel=0.15)
