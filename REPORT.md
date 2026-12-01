@@ -9,7 +9,7 @@ Setup
 PACE ice-gpu. PyTorch 2.9.0a0 (NGC 25.10 container, CUDA 13.0). Nsight Compute 2025.3.1.0.
 Decode shape: batch 1, 32 heads, head size 128, float16, one new query.
 A100-PCIe-40GB: 40 GB, 1555 GB/s, 40 MB L2, 250 W. Driver 615.71.09.
-L40S: 864 GB/s, 48 MB L2.
+L40S: 864 GB/s, 96 MB L2 (from third-party specs, not confirmed against an NVIDIA source). Correction (2026-12-01): an earlier version said 48 MB, and the explanations below that used it have been updated.
 Quadro RTX 6000: 672 GB/s, 6 MB L2. Compute capability 7.5, the oldest GPU this PyTorch build supports.
 
 Operation breakdown, A100, context 8192
@@ -37,7 +37,7 @@ Context  K+V    A100   L40S   Quadro RTX 6000
 8192      128 MB 0.147  0.187  0.451
 16384     256 MB 0.269  0.368  0.895
 
-From 8192 to 16384 the time scales by 1.83x, 1.96x, and 1.98x. Doubling the cache nearly doubles the time on every card. The L40S is flat at 0.021 ms through 2048 tokens because that 32 MB cache fits in its 48 MB L2. The A100 starts rising earlier. The RTX 6000 L2 is 6 MB, so it misses from the first row. At 16384 the A100 is fastest because it has the most DRAM bandwidth. At short context the L40S is fastest. The card with the highest math peak is not the fastest decode when the working set fits in cache.
+From 8192 to 16384 the time scales by 1.83x, 1.96x, and 1.98x. Doubling the cache nearly doubles the time on every card. The L40S is flat at 0.021 ms through 2048 tokens because that 32 MB cache fits in its 96 MB L2. At 4096 tokens, the 64 MB cache also fits but takes 0.033 ms. The jump to 0.187 ms comes at 8192 tokens, when the cache reaches 128 MB. The A100 starts rising earlier. The RTX 6000 L2 is 6 MB, so it misses from the first row. At 16384 the A100 is fastest because it has the most DRAM bandwidth. At short context the L40S is fastest. The card with the highest math peak is not the fastest decode when the working set fits in cache.
 
 At context 16384 the fused call moves 268,451,840 bytes. Achieved bandwidth from the measured time:
 
@@ -47,7 +47,7 @@ RTX 6000: 0.895 ms, 300 GB/s of 672 GB/s
 
 Note (2026-12-01): the A100 batch-1 time varies between runs. On node atl1-1-03-007-33-0, the same 16K fused call took 0.269 ms (job 6124182, used above), 0.246 ms (6124303) and 0.209 ms (6124293). Part 2 measured 0.210 ms with the same timing method (7216146). Batches 2 and 4 agree closely between Part 1 and Part 2: 0.401 against 0.398 ms, and 0.775 against 0.775 ms. The cause of the batch-1 spread is not established. The 997 GB/s above comes from the slowest run. The 0.209 ms run works out to 1286 GB/s.
 
-Batch size at context 16384 scales the same way. On the L40S, batches 1, 2, 4, and 8 take 0.368, 0.724, 1.433, and 2.839 ms. Each step doubles the bytes and doubles the time. At context 512 the L40S stays at 0.021 ms through batch 4, then rises at batch 8, when the cache grows from 32 MB to 64 MB and no longer fits in L2.
+Batch size at context 16384 scales the same way. On the L40S, batches 1, 2, 4, and 8 take 0.368, 0.724, 1.433, and 2.839 ms. Each step doubles the bytes and doubles the time. At context 512 the L40S stays at 0.021 ms through batch 4, then rises to 0.045 ms at batch 8, when the cache grows from 32 MB to 64 MB. That still fits in a 96 MB L2, so running out of L2 does not explain the rise. The cause has not been measured.
 
 Nsight Compute, A100, fused decode, context 16384, batch 1
 Job 6124409. The kernel is flash_fwd_splitkv_kernel.
