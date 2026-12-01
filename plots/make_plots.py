@@ -11,6 +11,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "plots"
@@ -85,10 +86,13 @@ def panels(rows, field, ylabel, fname, logy, suptitle):
             ends.append((x[-1], y[-1], label.split(" ")[-1] if variant.startswith("kivi") else label.split(" ")[0]))
         if logy:
             ax.set_yscale("log")
+            ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
+            ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+            ax.yaxis.set_minor_formatter(NullFormatter())
         if field == "pct_peak":  # above 100%: the cache fits in L2, so DRAM is not the limit
             ax.axhline(100, color=INK2, linewidth=1, linestyle=":")
-            ax.annotate("100% of DRAM rating", (0.72, 100), xycoords=("axes fraction", "data"), xytext=(0, 4),
-                        textcoords="offset points", fontsize=7, color=INK2, ha="center")
+            ax.annotate("DRAM rating", (0.92, 100), xycoords=("axes fraction", "data"), xytext=(0, 4),
+                        textcoords="offset points", fontsize=7, color=INK2, ha="right")
         label_ends(ax, ends)
         ax.set_ylabel(ylabel, color=INK2, fontsize=9)
     handles, labels = axes[0][0].get_legend_handles_labels()

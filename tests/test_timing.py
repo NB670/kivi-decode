@@ -31,8 +31,8 @@ def test_graph_timing_matches_eager_when_gpu_bound():
     import time
 
     a = torch.randn(4096, 4096, device="cuda", dtype=torch.float16)
-    # Bring the GPU up to its boost clock first. On the A100 PCIe, 10 warm-up calls (~9 ms) left
-    # the first measurement at a lower clock: eager 0.92 ms vs graph 0.70 ms (job 7190327).
+    # Warm up for 1 s first. With only median_ms's 10 warm-up calls, an A100 run measured eager at
+    # 0.92 ms vs graph at 0.70 ms (job 7190327). Clock ramp-up is one possible cause, not confirmed.
     t0 = time.perf_counter()
     while time.perf_counter() - t0 < 1.0:
         a @ a
